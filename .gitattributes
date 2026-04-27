@@ -1,0 +1,17 @@
+# Force text handling so diff stays readable
+*.md      text
+*.base    text
+*.py      text
+*.sh      text eol=lf
+*.json    text
+*.yaml    text
+*.yml     text
+
+# Binary safeguards
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.pdf     binary
+*.mov     binary
+*.mp4     binary

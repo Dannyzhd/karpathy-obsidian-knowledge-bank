@@ -1,0 +1,40 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editors
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Obsidian — keep core config, ignore session/workspace state and plugin binaries
+vault/.obsidian/workspace*.json
+vault/.obsidian/cache/
+vault/.obsidian/plugins/
+vault/.obsidian/plugins-list.json
+
+# Attachments — usually binary and can be large; keep folder via .gitkeep only
+vault/99_ATTACHMENTS/*
+!vault/99_ATTACHMENTS/.gitkeep
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Logs
+*.log
+logs/

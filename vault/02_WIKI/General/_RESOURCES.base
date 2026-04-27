@@ -1,0 +1,68 @@
+filters:
+  or:
+    - type == "info"
+    - type == "sop"
+    - type == "resource"
+    - type == "tip"
+    - type == "experience"
+    - type == "query"
+    - type == "note"
+properties:
+  file.name:
+    displayName: Resource
+  type:
+    displayName: Type
+  topic_tags:
+    displayName: Topic Tags
+  projects:
+    displayName: Projects
+  source:
+    displayName: Source
+  link:
+    displayName: Link
+  query:
+    displayName: Query
+  date_added:
+    displayName: Date Added
+views:
+  - type: table
+    name: All Resources
+    order:
+      - file.name
+      - type
+      - topic_tags
+      - projects
+      - source
+      - link
+      - query
+      - date_added
+  - type: table
+    name: Last 7 Days
+    filters:
+      and:
+        - (now() - date(date_added)).days <= 7
+    order:
+      - date_added
+      - file.name
+      - type
+      - topic_tags
+  - type: table
+    name: By Topic
+    groupBy:
+      property: topic_tags
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - source
+      - date_added
+  - type: table
+    name: By Type
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - topic_tags
+      - projects
+      - source

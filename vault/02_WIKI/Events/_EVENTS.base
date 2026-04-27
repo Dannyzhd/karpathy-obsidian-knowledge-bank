@@ -1,0 +1,70 @@
+filters:
+  and:
+    - type == "event"
+properties:
+  file.name:
+    displayName: Event
+  project:
+    displayName: Project
+  event_type:
+    displayName: Type
+  status:
+    displayName: Status
+  date_added:
+    displayName: Date Added
+  owner:
+    displayName: Owner
+  note_ref:
+    displayName: Note Ref
+views:
+  - type: table
+    name: All Events
+    order:
+      - date_added
+      - project
+      - event_type
+      - status
+      - file.name
+      - owner
+    columnSize:
+      note.date_added: 183
+      file.name: 391
+  - type: table
+    name: Last 7 Days
+    filters:
+      and:
+        - (now() - date(date_added)).days <= 7
+    order:
+      - date_added
+      - project
+      - event_type
+      - file.name
+  - type: table
+    name: Blocks Only
+    filters:
+      and:
+        - event_type == "Block"
+    order:
+      - date_added
+      - project
+      - file.name
+      - owner
+  - type: table
+    name: By Project
+    groupBy:
+      property: project
+      direction: ASC
+    order:
+      - date_added
+      - event_type
+      - file.name
+  - type: table
+    name: Sample Project View
+    filters:
+      and:
+        - project == "Karpathy 知识库框架"
+    order:
+      - date_added
+      - event_type
+      - file.name
+      - owner

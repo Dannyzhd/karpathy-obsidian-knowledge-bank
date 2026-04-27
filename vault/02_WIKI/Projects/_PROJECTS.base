@@ -1,0 +1,99 @@
+filters:
+  and:
+    - type == "project-status"
+properties:
+  file.name:
+    displayName: Project
+  aliases:
+    displayName: Aliases
+  priority:
+    displayName: Priority
+  state:
+    displayName: State
+  category:
+    displayName: Category
+  initiative:
+    displayName: Initiative
+  main_poc:
+    displayName: Main POC
+  pocs:
+    displayName: POCs
+  main_stakeholders:
+    displayName: Main Stakeholders
+  downstream_customers:
+    displayName: Downstream Customers
+  developers:
+    displayName: Developers
+  other_stakeholders:
+    displayName: Other Stakeholders
+  brief_description:
+    displayName: Brief Description
+  business_value:
+    displayName: Business Value
+  created:
+    displayName: Created
+  last_updated:
+    displayName: Last Updated
+views:
+  - type: table
+    name: All Projects
+    order:
+      - file.name
+      - aliases
+      - priority
+      - state
+      - category
+      - initiative
+      - main_poc
+      - pocs
+      - main_stakeholders
+      - downstream_customers
+      - developers
+      - other_stakeholders
+      - brief_description
+      - business_value
+      - created
+      - last_updated
+    sort:
+      - property: aliases
+        direction: ASC
+      - property: priority
+        direction: ASC
+  - type: table
+    name: Active
+    filters:
+      and:
+        - state == "On Going"
+    groupBy:
+      property: priority
+      direction: ASC
+    order:
+      - file.name
+      - priority
+      - category
+      - main_poc
+      - last_updated
+  - type: table
+    name: Work Only
+    filters:
+      and:
+        - category == "work"
+        - state == "On Going"
+    groupBy:
+      property: priority
+      direction: ASC
+    order:
+      - file.name
+      - priority
+      - main_poc
+      - last_updated
+  - type: table
+    name: Personal Only
+    filters:
+      and:
+        - category == "personal"
+    order:
+      - file.name
+      - priority
+      - state
+      - last_updated

@@ -1,0 +1,74 @@
+filters:
+  or:
+    - type == "thought"
+    - type == "question"
+    - type == "block"
+    - type == "exploration"
+properties:
+  file.name:
+    displayName: Title
+  type:
+    displayName: Type
+  status:
+    displayName: Status
+  projects:
+    displayName: Projects
+  topic_tags:
+    displayName: Topic Tags
+  poc_resource:
+    displayName: POC / Resource
+  date_added:
+    displayName: Date Added
+views:
+  - type: table
+    name: All
+    order:
+      - file.name
+      - type
+      - status
+      - projects
+      - topic_tags
+      - date_added
+    columnSize:
+      file.name: 328
+  - type: table
+    name: Open
+    filters:
+      and:
+        - status == "open"
+    order:
+      - date_added
+      - file.name
+      - type
+      - projects
+      - topic_tags
+  - type: table
+    name: Last 7 Days
+    filters:
+      and:
+        - (now() - date(date_added)).days <= 7
+    order:
+      - date_added
+      - file.name
+      - type
+      - projects
+  - type: table
+    name: By Project
+    groupBy:
+      property: projects
+      direction: ASC
+    order:
+      - file.name
+      - type
+      - status
+      - date_added
+  - type: table
+    name: By Type
+    groupBy:
+      property: type
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - projects
+      - date_added
